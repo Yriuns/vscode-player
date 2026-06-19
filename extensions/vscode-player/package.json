@@ -1,0 +1,133 @@
+{
+  "name": "vscode-player",
+  "displayName": "vscode-player",
+  "description": "Play generated vscode-player frames in a VS Code editor.",
+  "version": "0.0.19",
+  "publisher": "Yriuns",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yriuns/vscode-player"
+  },
+  "bugs": {
+    "url": "https://github.com/Yriuns/vscode-player/issues"
+  },
+  "homepage": "https://github.com/Yriuns/vscode-player",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:vscode-player",
+    "onCommand:vscodePlayer.selectFrames",
+    "onCommand:vscodePlayer.play",
+    "onCommand:vscodePlayer.pause",
+    "onCommand:vscodePlayer.stop",
+    "onCommand:vscodePlayer.seek",
+    "onCommand:vscodePlayer.openTestDocument"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vscode-player",
+        "aliases": [
+          "vscode-player"
+        ],
+        "extensions": [
+          ".vscode-player"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vscode-player",
+        "scopeName": "source.vscode-player",
+        "path": "./syntaxes/vscode-player.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[vscode-player]": {
+        "editor.fontSize": 8,
+        "editor.lineHeight": 8,
+        "editor.fontFamily": "SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace",
+        "editor.fontLigatures": false,
+        "editor.lineNumbers": "off",
+        "editor.glyphMargin": false,
+        "editor.folding": false,
+        "editor.cursorSurroundingLines": 0,
+        "editor.minimap.enabled": false,
+        "editor.renderWhitespace": "none",
+        "editor.wordWrap": "off",
+        "editor.scrollbar.vertical": "hidden",
+        "editor.scrollbar.horizontal": "hidden"
+      }
+    },
+    "commands": [
+      {
+        "command": "vscodePlayer.selectFrames",
+        "title": "vscode-player: Select Frames Directory"
+      },
+      {
+        "command": "vscodePlayer.play",
+        "title": "vscode-player: Play"
+      },
+      {
+        "command": "vscodePlayer.pause",
+        "title": "vscode-player: Pause"
+      },
+      {
+        "command": "vscodePlayer.stop",
+        "title": "vscode-player: Stop"
+      },
+      {
+        "command": "vscodePlayer.seek",
+        "title": "vscode-player: Seek"
+      },
+      {
+        "command": "vscodePlayer.openTestDocument",
+        "title": "vscode-player: Open Test vscode-player Document"
+      }
+    ],
+    "configuration": {
+      "title": "vscode-player",
+      "properties": {
+        "vscodePlayer.fps": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Playback FPS override. Leave unset or 0 to use manifest.playbackFps."
+        },
+        "vscodePlayer.hidePlainTextDuringFrameUpdate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Temporarily sets the editor foreground to the frame background until semantic token colors are applied. Generated frames include precomputed semantic tokens to shorten this interval."
+        },
+        "vscodePlayer.preloadFrames": {
+          "type": "boolean",
+          "default": true,
+          "description": "Preload generated frame text into memory during playback to avoid per-frame disk reads."
+        },
+        "vscodePlayer.skipLateFrames": {
+          "type": "boolean",
+          "default": true,
+          "description": "Skip frames when rendering falls behind the manifest FPS so playback keeps real time instead of slowing down."
+        },
+        "vscodePlayer.playAudio": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play manifest audio with ffplay when available. Pause, stop, and seek restart audio from the current frame timestamp."
+        },
+        "vscodePlayer.ffplayPath": {
+          "type": "string",
+          "default": "/opt/homebrew/bin/ffplay",
+          "description": "Path to the ffplay executable used for manifest audio playback."
+        }
+      }
+    }
+  }
+}

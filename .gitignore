@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+target/
+
+# Generated output
+dist/
+
+# Local media inputs and captures
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.cmt.xml
+Screenshot *.png
+
+# Temporary files
+.DS_Store
+*.log
+*.tmp
+*.temp
+
+# Editor and local environment
+.vscode/
+.idea/
+.env
+.env.*

@@ -1,0 +1,27 @@
+[package]
+name = "vscode-player"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Turn VS Code into a video player using syntax highlighting"
+repository = "https://github.com/Yriuns/vscode-player"
+homepage = "https://github.com/Yriuns/vscode-player"
+keywords = ["vscode", "ascii-art", "video", "codeart", "cli"]
+categories = ["command-line-utilities", "multimedia"]
+
+[[bin]]
+name = "vsp"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "=4.5.20", features = ["derive"] }
+image = { version = "=0.25.5", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+num_cpus = "1.16"
+rayon = "1.10"
+serde_json = "1.0"
+sha1 = "0.10"
